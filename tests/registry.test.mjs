@@ -4,12 +4,12 @@ import {availableIntegrations,buildControl,launchIntegration,INTEGRATIONS} from 
 
 const both=()=>new Map([
   ["arkhron-map-pins",{active:true,api:{openAtlas:()=>{}}}],
-  ["arkhron-party-inspector",{active:true,api:{openBoard:()=>{}}}],
+  ["arkhron-party-inspector",{active:true,api:{openBoard:()=>{},openQuick:()=>{},openSettings:()=>{}}}],
   ["arkhron-other",{active:true}]
 ]);
 const gm={isGM:true,systemId:"dnd5e"};
 test("only explicitly linked active modules appear",()=>{
-  assert.deepEqual(availableIntegrations(both(),gm).map(x=>x.id),["arkhron-map-pins","arkhron-party-inspector"]);
+  assert.deepEqual(availableIntegrations(both(),gm).map(x=>x.id),["arkhron-map-pins","arkhron-party-inspector","arkhron-party-inspector","arkhron-party-inspector"]);
 });
 test("party inspector remains GM-only and D&D5e-only",()=>{
   assert.deepEqual(availableIntegrations(both(),{isGM:false,systemId:"dnd5e"}).map(x=>x.id),["arkhron-map-pins"]);
@@ -23,10 +23,12 @@ test("native buttons launch the registered public API",async()=>{
   const modules=both(),calls=[];
   modules.get("arkhron-map-pins").api.openAtlas=()=>calls.push("atlas");
   modules.get("arkhron-party-inspector").api.openBoard=()=>calls.push("board");
+  modules.get("arkhron-party-inspector").api.openQuick=()=>calls.push("quick");
+  modules.get("arkhron-party-inspector").api.openSettings=()=>calls.push("settings");
   const group=buildControl(modules,gm,entry=>launchIntegration(entry,modules,gm),9);
   assert.equal(group.order,9);
   for(const tool of Object.values(group.tools)){assert.equal(tool.button,true);await tool.onChange();}
-  assert.deepEqual(calls,["atlas","board"]);
+  assert.deepEqual(calls,["atlas","board","quick","settings"]);
 });
 test("API missing or authorization changed fails safely",async()=>{
   const modules=both();delete modules.get("arkhron-map-pins").api;

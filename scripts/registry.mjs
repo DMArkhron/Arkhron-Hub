@@ -12,9 +12,27 @@ export const INTEGRATIONS=Object.freeze([
   Object.freeze({
     id:"arkhron-party-inspector",
     name:"arkhron-hub-party-inspector",
-    title:"Arkhron — Party Inspector",
+    title:"Party Inspector — Grupo",
     icon:"fa-solid fa-people-group",
     method:"openBoard",
+    gmOnly:true,
+    system:"dnd5e"
+  }),
+  Object.freeze({
+    id:"arkhron-party-inspector",
+    name:"arkhron-hub-party-quick",
+    title:"Party Inspector — Token",
+    icon:"fa-solid fa-address-card",
+    method:"openQuick",
+    gmOnly:true,
+    system:"dnd5e"
+  }),
+  Object.freeze({
+    id:"arkhron-party-inspector",
+    name:"arkhron-hub-party-settings",
+    title:"Party Inspector — Configurar campos",
+    icon:"fa-solid fa-sliders",
+    method:"openSettings",
     gmOnly:true,
     system:"dnd5e"
   })
