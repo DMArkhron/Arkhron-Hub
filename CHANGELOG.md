@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Interface em português, inglês, espanhol e russo; idioma escolhido por cliente.
+
 ## 0.4.0
 - Verificação automática dos manifests dos módulos vinculados após atualizar o Hub.
 - Central de atualizações exclusiva do mestre e relatório de versões, incluindo falhas e módulos não instalados.

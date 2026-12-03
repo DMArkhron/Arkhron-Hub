@@ -1,4 +1,4 @@
-# Arkhron — Hub v0.4.0
+# Arkhron — Hub v0.5.0
 
 Central de atalhos para Foundry VTT V14. Adiciona um grupo nativo de controles à barra de ferramentas da cena, identificado por um dragão.
 
@@ -16,9 +16,9 @@ Instale pelo manifest:
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 ```
 
-Ou baixe o [ZIP v0.4.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.4.0.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
+Ou baixe o [ZIP v0.5.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.5.0.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
 
-O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.2.4 e Party Inspector para 0.3.2 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
+O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.3.0 e Party Inspector para 0.4.0 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
 
 ## Vincular futuramente
 
@@ -37,3 +37,7 @@ node --test tests/*.test.mjs
 ```
 
 A interface requer validação dentro do Foundry V14.
+
+## Idioma / Language
+
+Em Configurações do jogo → Configurar módulos, escolha o idioma individual deste módulo: Português (Brasil), English, Español ou Русский. Recarregue o mundo quando solicitado. Nomes e conteúdo criados pelo mestre são preservados.
