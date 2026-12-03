@@ -65,5 +65,5 @@ Hooks.on("getSceneControlButtons",controls=>{
   if(group&&gm)group.tools["arkhron-hub-updates"]={name:"arkhron-hub-updates",title:tr("Verificar atualizações Arkhron"),icon:"fa-solid fa-arrows-rotate",order:Object.keys(group.tools).length,button:true,visible:true,onChange:()=>checkUpdates({manual:true})};
   if(group){for(const tool of Object.values(group.tools))tool.title=tr(tool.title);controls[ID]=group;}
 });
-Hooks.once("init",()=>{game.settings.register(ID,"language",{name:"Arkhron Hub — Language / Idioma / Язык",hint:"Português • English • Español • Русский",scope:"client",config:true,type:String,choices:LANGUAGES,default:"pt-BR",requiresReload:true});game.settings.register(ID,"lastCheckVersion",{scope:"client",config:false,type:Object,default:{}});});
+Hooks.once("init",()=>{game.settings.register(ID,"language",{name:"Arkhron Hub — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский • Deutsch • Français • Italiano",scope:"client",config:true,type:String,choices:LANGUAGES,default:"pt-BR",requiresReload:true});game.settings.register(ID,"lastCheckVersion",{scope:"client",config:false,type:Object,default:{}});});
 Hooks.once("ready",()=>{if(context().isGM)void checkUpdates();});

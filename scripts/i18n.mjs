@@ -1,162 +1,34 @@
-export const LANGUAGES={"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский"};
+export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
+const languageIndex=language=>Math.max(0,Object.keys(LANGUAGES).indexOf(language));
 const rows=[
-  [
-    "Party Inspector — Grupo",
-    "Party Inspector — Party",
-    "Party Inspector — Grupo",
-    "Party Inspector — Группа"
-  ],
-  [
-    "Party Inspector — Token",
-    "Party Inspector — Token",
-    "Party Inspector — Token",
-    "Party Inspector — Токен"
-  ],
-  [
-    "Party Inspector — Configurar campos",
-    "Party Inspector — Configure fields",
-    "Party Inspector — Configurar campos",
-    "Party Inspector — Настроить поля"
-  ],
-  [
-    "QoL Essentials — Relógios",
-    "QoL Essentials — Clocks",
-    "QoL Essentials — Relojes",
-    "QoL Essentials — Часы"
-  ],
-  [
-    "Verificar atualizações Arkhron",
-    "Check Arkhron updates",
-    "Buscar actualizaciones de Arkhron",
-    "Проверить обновления Arkhron"
-  ],
-  [
-    "Atualização disponível",
-    "Update available",
-    "Actualización disponible",
-    "Доступно обновление"
-  ],
-  [
-    "Atualizado",
-    "Up to date",
-    "Actualizado",
-    "Актуально"
-  ],
-  [
-    "Não instalado",
-    "Not installed",
-    "No instalado",
-    "Не установлено"
-  ],
-  [
-    "Não foi possível verificar",
-    "Could not check",
-    "No se pudo comprobar",
-    "Не удалось проверить"
-  ],
-  [
-    "Manifest não cadastrado",
-    "Manifest not registered",
-    "Manifiesto no registrado",
-    "Манифест не зарегистрирован"
-  ],
-  [
-    "Arkhron Hub — Atualizações",
-    "Arkhron Hub — Updates",
-    "Arkhron Hub — Actualizaciones",
-    "Arkhron Hub — Обновления"
-  ],
-  [
-    "Módulo",
-    "Module",
-    "Módulo",
-    "Модуль"
-  ],
-  [
-    "Instalado",
-    "Installed",
-    "Instalado",
-    "Установлено"
-  ],
-  [
-    "Disponível",
-    "Available",
-    "Disponible",
-    "Доступно"
-  ],
-  [
-    "Status",
-    "Status",
-    "Estado",
-    "Статус"
-  ],
-  [
-    "Fechar",
-    "Close",
-    "Cerrar",
-    "Закрыть"
-  ],
-  [
-    "Há {count} atualização(ões) disponível(is).",
-    "Updates available: {count}.",
-    "Actualizaciones disponibles: {count}.",
-    "Доступно обновлений: {count}."
-  ],
-  [
-    "Retorne à tela de configuração do Foundry, abra Módulos Adicionais e atualize os pacotes indicados. Confira a compatibilidade apresentada pelo instalador nativo.",
-    "Return to Foundry setup, open Add-on Modules and update the indicated packages. Check compatibility in the native installer.",
-    "Vuelve a la configuración de Foundry, abre Módulos adicionales y actualiza los paquetes indicados. Comprueba la compatibilidad en el instalador nativo.",
-    "Вернитесь в настройки Foundry, откройте дополнительные модули и обновите указанные пакеты. Проверьте совместимость в штатном установщике."
-  ],
-  [
-    "A verificação não foi concluída para todos os módulos. Tente novamente mais tarde.",
-    "The check could not finish for all modules. Try again later.",
-    "No se pudo completar la comprobación de todos los módulos. Inténtalo más tarde.",
-    "Не удалось проверить все модули. Повторите попытку позже."
-  ],
-  [
-    "Nenhuma atualização disponível entre os módulos verificados.",
-    "No updates available for checked modules.",
-    "No hay actualizaciones para los módulos comprobados.",
-    "Для проверенных модулей обновлений нет."
-  ],
-  [
-    "Pacotes não instalados permanecem opcionais. A instalação é feita pela tela oficial, fora do mundo ativo.",
-    "Uninstalled packages remain optional. Install via official setup, outside the active world.",
-    "Los paquetes no instalados siguen siendo opcionales. Instala desde la configuración oficial, fuera del mundo activo.",
-    "Неустановленные пакеты остаются необязательными. Установка выполняется через официальные настройки вне активного мира."
-  ],
-  [
-    "Arkhron Hub: módulos vinculados verificados.",
-    "Arkhron Hub: linked modules checked.",
-    "Arkhron Hub: módulos vinculados comprobados.",
-    "Arkhron Hub: связанные модули проверены."
-  ],
-  [
-    "Arkhron Hub: não foi possível verificar as atualizações.",
-    "Arkhron Hub: could not check updates.",
-    "Arkhron Hub: no se pudieron comprobar las actualizaciones.",
-    "Arkhron Hub: не удалось проверить обновления."
-  ],
-  [
-    "API indisponível. Verifique se o módulo está atualizado e recarregue o mundo.",
-    "API unavailable. Update the module and reload the world.",
-    "API no disponible. Actualiza el módulo y recarga el mundo.",
-    "API недоступен. Обновите модуль и перезагрузите мир."
-  ],
-  [
-    "módulo indisponível neste mundo.",
-    "module unavailable in this world.",
-    "módulo no disponible en este mundo.",
-    "модуль недоступен в этом мире."
-  ],
-  [
-    "Não foi possível abrir {title}.",
-    "Could not open {title}.",
-    "No se pudo abrir {title}.",
-    "Не удалось открыть {title}."
-  ]
+["Party Inspector — Grupo","Party Inspector — Party","Party Inspector — Grupo","Party Inspector — Группа","Party Inspector — Gruppe","Party Inspector — Groupe","Party Inspector — Gruppo"],
+["Party Inspector — Token","Party Inspector — Token","Party Inspector — Token","Party Inspector — Токен","Party Inspector — Token","Party Inspector — Jeton","Party Inspector — Token"],
+["Party Inspector — Configurar campos","Party Inspector — Configure fields","Party Inspector — Configurar campos","Party Inspector — Настроить поля","Party Inspector — Felder konfigurieren","Party Inspector — Configurer les champs","Party Inspector — Configura campi"],
+["QoL Essentials — Relógios","QoL Essentials — Clocks","QoL Essentials — Relojes","QoL Essentials — Часы","QoL Essentials — Zeitmesser","QoL Essentials — Chronos","QoL Essentials — Orologi"],
+["Verificar atualizações Arkhron","Check Arkhron updates","Buscar actualizaciones de Arkhron","Проверить обновления Arkhron","Arkhron-Updates prüfen","Vérifier les mises à jour Arkhron","Verifica aggiornamenti Arkhron"],
+["Atualização disponível","Update available","Actualización disponible","Доступно обновление","Update verfügbar","Mise à jour disponible","Aggiornamento disponibile"],
+["Atualizado","Up to date","Actualizado","Актуально","Aktuell","À jour","Aggiornato"],
+["Não instalado","Not installed","No instalado","Не установлено","Nicht installiert","Non installé","Non installato"],
+["Não foi possível verificar","Could not check","No se pudo comprobar","Не удалось проверить","Überprüfung fehlgeschlagen","Vérification impossible","Impossibile verificare"],
+["Manifest não cadastrado","Manifest not registered","Manifiesto no registrado","Манифест не зарегистрирован","Manifest nicht registriert","Manifeste non enregistré","Manifest non registrato"],
+["Arkhron Hub — Atualizações","Arkhron Hub — Updates","Arkhron Hub — Actualizaciones","Arkhron Hub — Обновления","Arkhron Hub — Updates","Arkhron Hub — Mises à jour","Arkhron Hub — Aggiornamenti"],
+["Módulo","Module","Módulo","Модуль","Modul","Module","Modulo"],
+["Instalado","Installed","Instalado","Установлено","Installiert","Installé","Installato"],
+["Disponível","Available","Disponible","Доступно","Verfügbar","Disponible","Disponibile"],
+["Status","Status","Estado","Статус","Status","État","Stato"],
+["Fechar","Close","Cerrar","Закрыть","Schließen","Fermer","Chiudi"],
+["Há {count} atualização(ões) disponível(is).","Updates available: {count}.","Actualizaciones disponibles: {count}.","Доступно обновлений: {count}.","Verfügbare Updates: {count}.","Mises à jour disponibles : {count}.","Aggiornamenti disponibili: {count}."],
+["Retorne à tela de configuração do Foundry, abra Módulos Adicionais e atualize os pacotes indicados. Confira a compatibilidade apresentada pelo instalador nativo.","Return to Foundry setup, open Add-on Modules and update the indicated packages. Check compatibility in the native installer.","Vuelve a la configuración de Foundry, abre Módulos adicionales y actualiza los paquetes indicados. Comprueba la compatibilidad en el instalador nativo.","Вернитесь в настройки Foundry, откройте дополнительные модули и обновите указанные пакеты. Проверьте совместимость в штатном установщике.","Gehe zur Foundry-Konfiguration zurück, öffne Zusatzmodule und aktualisiere die angegebenen Pakete. Prüfe die Kompatibilität im nativen Installationsprogramm.","Retournez à la configuration de Foundry, ouvrez les modules complémentaires et mettez à jour les paquets indiqués. Vérifiez leur compatibilité dans l’installateur natif.","Torna alla configurazione di Foundry, apri Moduli aggiuntivi e aggiorna i pacchetti indicati. Verifica la compatibilità nell’installatore nativo."],
+["A verificação não foi concluída para todos os módulos. Tente novamente mais tarde.","The check could not finish for all modules. Try again later.","No se pudo completar la comprobación de todos los módulos. Inténtalo más tarde.","Не удалось проверить все модули. Повторите попытку позже.","Nicht alle Module konnten geprüft werden. Versuche es später erneut.","La vérification de tous les modules a échoué. Réessayez plus tard.","Non è stato possibile verificare tutti i moduli. Riprova più tardi."],
+["Nenhuma atualização disponível entre os módulos verificados.","No updates available for checked modules.","No hay actualizaciones para los módulos comprobados.","Для проверенных модулей обновлений нет.","Keine Updates für die geprüften Module verfügbar.","Aucune mise à jour disponible pour les modules vérifiés.","Nessun aggiornamento disponibile per i moduli verificati."],
+["Pacotes não instalados permanecem opcionais. A instalação é feita pela tela oficial, fora do mundo ativo.","Uninstalled packages remain optional. Install via official setup, outside the active world.","Los paquetes no instalados siguen siendo opcionales. Instala desde la configuración oficial, fuera del mundo activo.","Неустановленные пакеты остаются необязательными. Установка выполняется через официальные настройки вне активного мира.","Nicht installierte Pakete bleiben optional. Installiere sie über die offizielle Konfiguration außerhalb der aktiven Welt.","Les paquets non installés restent facultatifs. Installez-les via la configuration officielle, hors du monde actif.","I pacchetti non installati restano facoltativi. Installali dalla configurazione ufficiale, fuori dal mondo attivo."],
+["Arkhron Hub: módulos vinculados verificados.","Arkhron Hub: linked modules checked.","Arkhron Hub: módulos vinculados comprobados.","Arkhron Hub: связанные модули проверены.","Arkhron Hub: verknüpfte Module geprüft.","Arkhron Hub : modules associés vérifiés.","Arkhron Hub: moduli collegati verificati."],
+["Arkhron Hub: não foi possível verificar as atualizações.","Arkhron Hub: could not check updates.","Arkhron Hub: no se pudieron comprobar las actualizaciones.","Arkhron Hub: не удалось проверить обновления.","Arkhron Hub: Updates konnten nicht geprüft werden.","Arkhron Hub : impossible de vérifier les mises à jour.","Arkhron Hub: impossibile verificare gli aggiornamenti."],
+["API indisponível. Verifique se o módulo está atualizado e recarregue o mundo.","API unavailable. Update the module and reload the world.","API no disponible. Actualiza el módulo y recarga el mundo.","API недоступен. Обновите модуль и перезагрузите мир.","API nicht verfügbar. Aktualisiere das Modul und lade die Welt neu.","API indisponible. Mettez à jour le module et rechargez le monde.","API non disponibile. Aggiorna il modulo e ricarica il mondo."],
+["módulo indisponível neste mundo.","module unavailable in this world.","módulo no disponible en este mundo.","модуль недоступен в этом мире.","Modul in dieser Welt nicht verfügbar.","module indisponible dans ce monde.","modulo non disponibile in questo mondo."],
+["Não foi possível abrir {title}.","Could not open {title}.","No se pudo abrir {title}.","Не удалось открыть {title}.","{title} konnte nicht geöffnet werden.","Impossible d’ouvrir {title}.","Impossibile aprire {title}."]
 ];
 const dictionary=new Map(rows.map(r=>[r[0],r]));
-export function translate(key,language="pt-BR"){return dictionary.get(key)?.[{"pt-BR":0,en:1,es:2,ru:3}[language]??0]??key;}
-export const translationKeys=Object.freeze(rows.map(r=>r[0]));
+export const translationKeys=Object.freeze([...dictionary.keys()]);
+export function translate(key,language="pt-BR"){return dictionary.get(key)?.[languageIndex(language)]??key;}
+export function hasTranslation(key,language){return Object.hasOwn(LANGUAGES,language)&&typeof dictionary.get(key)?.[languageIndex(language)]==="string"&&!!dictionary.get(key)[languageIndex(language)].trim();}
