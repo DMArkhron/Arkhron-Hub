@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Verificação automática dos manifests dos módulos vinculados após atualizar o Hub.
+- Central de atualizações exclusiva do mestre e relatório de versões, incluindo falhas e módulos não instalados.
+- Instalação de versões permanece na interface oficial de configuração do Foundry.
+
 ## 0.3.0
 - Integração universal de QoL Essentials: relógios da sessão, temporizadores e contadores.
 

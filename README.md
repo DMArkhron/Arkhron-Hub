@@ -1,4 +1,4 @@
-# Arkhron — Hub v0.3.0
+# Arkhron — Hub v0.4.0
 
 Central de atalhos para Foundry VTT V14. Adiciona um grupo nativo de controles à barra de ferramentas da cena, identificado por um dragão.
 
@@ -16,7 +16,7 @@ Instale pelo manifest:
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 ```
 
-Ou baixe o [ZIP v0.3.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.3.0.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
+Ou baixe o [ZIP v0.4.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.4.0.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
 
 O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.2.4 e Party Inspector para 0.3.2 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
 
@@ -24,10 +24,16 @@ O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hu
 
 A lista de integrações fica em `scripts/registry.mjs`. Somente módulos explicitamente cadastrados aparecem. Todo novo módulo Arkhron autorizado deve declarar `arkhron-hub` em `relationships.requires` com seu manifest e versão mínima, expor API pública para cada ação e registrar todos os seus botões de ferramentas exclusivamente no Hub. Não adicione botões independentes via `getSceneControlButtons` nos módulos integrados. Para cada ação, defina ID, nome exclusivo, título, ícone, método público e restrições de acesso; atualize os testes.
 
+## Central de atualizações
+
+Na primeira entrada do mestre após atualizar o Hub, o módulo compara as versões instaladas dos módulos integrados com seus manifests oficiais, mesmo quando desativados no mundo. O botão de setas circulares na aba Hub repete a consulta. Pacotes ausentes permanecem opcionais; falhas e atualizações pendentes são sinalizadas novamente na próxima entrada.
+
+O procedimento não instala ou sobrescreve arquivos durante um mundo ativo. Para aplicar as versões indicadas, volte à tela de configuração do Foundry, em Módulos Adicionais, e utilize a atualização nativa. Novas integrações devem também ser cadastradas no catálogo `scripts/updates.mjs`.
+
 ## Testes
 
 ```sh
-node --test tests/registry.test.mjs
+node --test tests/*.test.mjs
 ```
 
 A interface requer validação dentro do Foundry V14.
