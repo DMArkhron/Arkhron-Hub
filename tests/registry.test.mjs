@@ -35,3 +35,11 @@ test("API missing or authorization changed fails safely",async()=>{
   assert.deepEqual(await launchIntegration(INTEGRATIONS[0],modules,gm),{ok:false,reason:"not-ready"});
   assert.deepEqual(await launchIntegration(INTEGRATIONS[1],modules,{isGM:false,systemId:"dnd5e"}),{ok:false,reason:"unavailable"});
 });
+test("QoL clocks are universal and available to players when active",async()=>{
+  const modules=new Map([["arkhron-qol",{active:true,api:{openClocks:()=>{}}}]]);
+  const context={isGM:false,systemId:"old-dragon"};
+  const entries=availableIntegrations(modules,context);
+  assert.equal(entries.length,1);
+  assert.equal(entries[0].method,"openClocks");
+  assert.deepEqual(await launchIntegration(entries[0],modules,context),{ok:true});
+});

@@ -35,6 +35,14 @@ export const INTEGRATIONS=Object.freeze([
     method:"openSettings",
     gmOnly:true,
     system:"dnd5e"
+  }),
+  Object.freeze({
+    id:"arkhron-qol",
+    name:"arkhron-hub-qol-clocks",
+    title:"QoL Essentials — Relógios",
+    icon:"fa-solid fa-hourglass-half",
+    method:"openClocks",
+    gmOnly:false
   })
 ]);
 
