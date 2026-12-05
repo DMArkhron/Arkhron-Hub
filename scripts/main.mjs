@@ -43,7 +43,18 @@ async function checkUpdates({manual=false}={}){
 
 async function launch(entry){
   try{
-    const result=await launchIntegration(entry,game.modules,context());
+    let method=entry.method;
+    if(entry.actions){
+      method=await foundry.applications.api.DialogV2.wait({
+        window:{title:tr(entry.title)},
+        position:{width:640},
+        content:"<p>"+escape(tr("Escolha a ferramenta do Party Inspector."))+"</p>",
+        buttons:entry.actions.map(action=>({action:action.method,label:tr(action.title),icon:action.icon,callback:()=>action.method})),
+        rejectClose:false
+      });
+      if(!method)return;
+    }
+    const result=await launchIntegration(entry,game.modules,context(),method);
     if(!result.ok){
       const message=result.reason==="not-ready"
         ? tr(entry.title)+": "+tr("API indisponível. Verifique se o módulo está atualizado e recarregue o mundo.")

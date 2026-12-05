@@ -12,27 +12,13 @@ export const INTEGRATIONS=Object.freeze([
   Object.freeze({
     id:"arkhron-party-inspector",
     name:"arkhron-hub-party-inspector",
-    title:"Party Inspector — Grupo",
+    title:"Party Inspector",
     icon:"fa-solid fa-people-group",
-    method:"openBoard",
-    gmOnly:true,
-    system:"dnd5e"
-  }),
-  Object.freeze({
-    id:"arkhron-party-inspector",
-    name:"arkhron-hub-party-quick",
-    title:"Party Inspector — Token",
-    icon:"fa-solid fa-address-card",
-    method:"openQuick",
-    gmOnly:true,
-    system:"dnd5e"
-  }),
-  Object.freeze({
-    id:"arkhron-party-inspector",
-    name:"arkhron-hub-party-settings",
-    title:"Party Inspector — Configurar campos",
-    icon:"fa-solid fa-sliders",
-    method:"openSettings",
+    actions:Object.freeze([
+      Object.freeze({method:"openBoard",title:"Party Inspector — Grupo",icon:"fa-solid fa-people-group"}),
+      Object.freeze({method:"openQuick",title:"Party Inspector — Token",icon:"fa-solid fa-address-card"}),
+      Object.freeze({method:"openSettings",title:"Party Inspector — Configurar campos",icon:"fa-solid fa-sliders"})
+    ]),
     gmOnly:true,
     system:"dnd5e"
   }),
@@ -52,11 +38,13 @@ export function availableIntegrations(modules,{isGM=false,systemId=""}={}){
   );
 }
 
-export async function launchIntegration(entry,modules,context){
+export async function launchIntegration(entry,modules,context,method=entry.method){
   if(!availableIntegrations(modules,context).includes(entry))return {ok:false,reason:"unavailable"};
+  if(entry.actions&&!entry.actions.some(action=>action.method===method))return {ok:false,reason:"unavailable"};
+  if(!entry.actions&&method!==entry.method)return {ok:false,reason:"unavailable"};
   const api=modules.get(entry.id)?.api;
-  if(typeof api?.[entry.method]!=="function")return {ok:false,reason:"not-ready"};
-  await api[entry.method]();
+  if(typeof api?.[method]!=="function")return {ok:false,reason:"not-ready"};
+  await api[method]();
   return {ok:true};
 }
 

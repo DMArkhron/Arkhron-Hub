@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+- Party Inspector agora usa um único ícone com menu de acesso ao Grupo, Token e Configuração de campos.
+- Preserva os sete idiomas e a restrição de acesso do mestre.
+
 ## 0.6.0
 - Adicionados Deutsch, Français e Italiano, completando os sete idiomas obrigatórios do ecossistema Arkhron.
 - Preferências de idioma existentes preservadas.

@@ -9,7 +9,7 @@ const both=()=>new Map([
 ]);
 const gm={isGM:true,systemId:"dnd5e"};
 test("only explicitly linked active modules appear",()=>{
-  assert.deepEqual(availableIntegrations(both(),gm).map(x=>x.id),["arkhron-map-pins","arkhron-party-inspector","arkhron-party-inspector","arkhron-party-inspector"]);
+  assert.deepEqual(availableIntegrations(both(),gm).map(x=>x.id),["arkhron-map-pins","arkhron-party-inspector"]);
 });
 test("party inspector remains GM-only and D&D5e-only",()=>{
   assert.deepEqual(availableIntegrations(both(),{isGM:false,systemId:"dnd5e"}).map(x=>x.id),["arkhron-map-pins"]);
@@ -25,10 +25,20 @@ test("native buttons launch the registered public API",async()=>{
   modules.get("arkhron-party-inspector").api.openBoard=()=>calls.push("board");
   modules.get("arkhron-party-inspector").api.openQuick=()=>calls.push("quick");
   modules.get("arkhron-party-inspector").api.openSettings=()=>calls.push("settings");
-  const group=buildControl(modules,gm,entry=>launchIntegration(entry,modules,gm),9);
+  const group=buildControl(modules,gm,async entry=>{
+    if(entry.actions){for(const action of entry.actions)await launchIntegration(entry,modules,gm,action.method);}
+    else await launchIntegration(entry,modules,gm);
+  },9);
   assert.equal(group.order,9);
+  assert.equal(Object.keys(group.tools).length,2);
   for(const tool of Object.values(group.tools)){assert.equal(tool.button,true);await tool.onChange();}
   assert.deepEqual(calls,["atlas","board","quick","settings"]);
+});
+test("one Party Inspector tool offers three authorized actions",async()=>{
+  const entry=INTEGRATIONS.find(x=>x.id==="arkhron-party-inspector");
+  assert.deepEqual(entry.actions.map(a=>a.method),["openBoard","openQuick","openSettings"]);
+  assert.deepEqual(await launchIntegration(entry,both(),gm,"unknown"),{ok:false,reason:"unavailable"});
+  assert.deepEqual(await launchIntegration(entry,both(),{isGM:false,systemId:"dnd5e"},"openBoard"),{ok:false,reason:"unavailable"});
 });
 test("API missing or authorization changed fails safely",async()=>{
   const modules=both();delete modules.get("arkhron-map-pins").api;

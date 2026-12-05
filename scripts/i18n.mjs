@@ -1,6 +1,7 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
 const languageIndex=language=>Math.max(0,Object.keys(LANGUAGES).indexOf(language));
 const rows=[
+["Escolha a ferramenta do Party Inspector.","Choose a Party Inspector tool.","Elige una herramienta de Party Inspector.","Выберите инструмент Party Inspector.","Wähle ein Party-Inspector-Werkzeug.","Choisissez un outil Party Inspector.","Scegli uno strumento di Party Inspector."],
 ["Party Inspector — Grupo","Party Inspector — Party","Party Inspector — Grupo","Party Inspector — Группа","Party Inspector — Gruppe","Party Inspector — Groupe","Party Inspector — Gruppo"],
 ["Party Inspector — Token","Party Inspector — Token","Party Inspector — Token","Party Inspector — Токен","Party Inspector — Token","Party Inspector — Jeton","Party Inspector — Token"],
 ["Party Inspector — Configurar campos","Party Inspector — Configure fields","Party Inspector — Configurar campos","Party Inspector — Настроить поля","Party Inspector — Felder konfigurieren","Party Inspector — Configurer les champs","Party Inspector — Configura campi"],

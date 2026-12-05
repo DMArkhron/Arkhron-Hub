@@ -1,4 +1,4 @@
-# Arkhron — Hub v0.6.0
+# Arkhron — Hub v0.6.1
 
 Central de atalhos para Foundry VTT V14. Adiciona um grupo nativo de controles à barra de ferramentas da cena, identificado por um dragão.
 
@@ -7,7 +7,7 @@ Central de atalhos para Foundry VTT V14. Adiciona um grupo nativo de controles �
 | Módulo | Ação | Disponibilidade |
 |---|---|---|
 | Arkhron — Map Pins | Abre o Atlas | Mestre e jogadores, quando ativo |
-| Arkhron — Party Inspector | Grupo, resumo de token e configuração de campos | Mestre, D&D5e, quando ativo |
+| Arkhron — Party Inspector | Um único botão abre um menu: Grupo, resumo de token e configuração de campos | Mestre, D&D5e, quando ativo |
 | Arkhron — QoL Essentials | Relógios da sessão | Mestre e jogadores, quando ativo |
 
 Instale pelo manifest:
@@ -16,7 +16,7 @@ Instale pelo manifest:
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 ```
 
-Ou baixe o [ZIP v0.6.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.6.0.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
+Ou baixe o [ZIP v0.6.1](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.6.1.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
 
 O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.3.1 e Party Inspector para 0.4.1 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
 
