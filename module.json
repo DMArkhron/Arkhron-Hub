@@ -1,8 +1,8 @@
 {
   "id": "arkhron-hub",
   "title": "Arkhron — Hub",
-  "description": "Central de atalhos dos módulos autorizados de DM Arkhron na barra de ferramentas da cena.",
-  "version": "0.7.1",
+  "description": "Central scene toolbar for DM Arkhron's integrated modules.",
+  "version": "0.7.2",
   "authors": [
     {
       "name": "DM Arkhron"
@@ -18,7 +18,7 @@
   ],
   "url": "https://github.com/DMArkhron/Arkhron-Hub",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.7.1.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.7.2.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Hub#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Hub/issues"
 }

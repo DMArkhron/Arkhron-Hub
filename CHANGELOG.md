@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- English is the default language for new users; existing preferences remain unchanged.
+
 ## 0.7.1
 - Identificação dos módulos exclusivos de D&D5e na central de atualizações, sem alterar IDs.
 

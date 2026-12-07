@@ -1,5 +1,5 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
-const languageIndex=language=>Math.max(0,Object.keys(LANGUAGES).indexOf(language));
+const languageIndex=language=>(Object.hasOwn(LANGUAGES,language)?Object.keys(LANGUAGES).indexOf(language):Object.keys(LANGUAGES).indexOf("en"));
 const rows=[
 ["Survival & Rest — Sobrevivência","Survival & Rest","Survival & Rest — Supervivencia","Survival & Rest — Выживание","Survival & Rest — Überleben","Survival & Rest — Survie","Survival & Rest — Sopravvivenza"],
 ["Escolha a ferramenta do Party Inspector.","Choose a Party Inspector tool.","Elige una herramienta de Party Inspector.","Выберите инструмент Party Inspector.","Wähle ein Party-Inspector-Werkzeug.","Choisissez un outil Party Inspector.","Scegli uno strumento di Party Inspector."],
@@ -32,5 +32,5 @@ const rows=[
 ];
 const dictionary=new Map(rows.map(r=>[r[0],r]));
 export const translationKeys=Object.freeze([...dictionary.keys()]);
-export function translate(key,language="pt-BR"){return dictionary.get(key)?.[languageIndex(language)]??key;}
+export function translate(key,language="en"){return dictionary.get(key)?.[languageIndex(language)]??key;}
 export function hasTranslation(key,language){return Object.hasOwn(LANGUAGES,language)&&typeof dictionary.get(key)?.[languageIndex(language)]==="string"&&!!dictionary.get(key)[languageIndex(language)].trim();}
