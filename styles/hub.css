@@ -1,0 +1,14 @@
+.arkhron-qol-menu .window-content{padding:14px;overflow:auto}
+.ah-qol-tools{display:grid;gap:12px;color:var(--color-text-primary,#eee)}
+.ah-qol-tools header{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #b8aa7b42;border-radius:8px;background:#22272e}
+.ah-qol-tools header>i{font-size:25px;color:#9fd5bf}
+.ah-qol-tools header h2{margin:0;border:0;font-size:18px;color:#e5ebea}
+.ah-qol-tools header p{margin:3px 0 0;color:#bfc7cc;font-size:12px;line-height:1.4}
+.ah-qol-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ah-qol-grid .ah-qol-card{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:10px;text-align:left;white-space:normal;height:auto;min-height:66px;padding:10px 12px;background:#20252d;border:1px solid #ffffff20;border-radius:7px;color:#e9efeb}
+.ah-qol-card:hover,.ah-qol-card:focus-visible{border-color:#80c4a4;background:#2b3b37}
+.ah-qol-card>i:first-child{font-size:22px;color:#8fd3b2;text-align:center}
+.ah-qol-card span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.ah-qol-card strong{font-size:14px;line-height:1.3;font-weight:700}
+.ah-qol-card small{font-size:11px;line-height:1.4;color:#bdc5cc}
+.ah-qol-arrow{font-size:12px;color:#9ba8a8}

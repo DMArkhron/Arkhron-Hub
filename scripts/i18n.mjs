@@ -1,6 +1,9 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
 const languageIndex=language=>(Object.hasOwn(LANGUAGES,language)?Object.keys(LANGUAGES).indexOf(language):Object.keys(LANGUAGES).indexOf("en"));
 const rows=[
+["Ferramentas do mestre","GM tools","Herramientas del DJ","Инструменты ведущего","SL-Werkzeuge","Outils du MJ","Strumenti GM"],
+["Gerencie cronômetros, temporizadores e contadores.","Manage stopwatches, timers and counters.","Gestiona cronómetros, temporizadores y contadores.","Управляйте секундомерами, таймерами и счётчиками.","Verwalte Stoppuhren, Timer und Zähler.","Gérez chronomètres, minuteurs et compteurs.","Gestisci cronometri, timer e contatori."],
+["Destaque um local e centralize a visão dos jogadores.","Highlight a location and center players' views.","Destaca un lugar y centra la vista de los jugadores.","Выделите место и центрируйте вид игроков.","Hebe einen Ort hervor und zentriere die Spieleransicht.","Signalez un lieu et centrez la vue des joueurs.","Evidenzia un luogo e centra la vista dei giocatori."],
 ["Escolha uma ferramenta do QoL Essentials.","Choose a QoL Essentials tool.","Elige una herramienta de QoL Essentials.","Выберите инструмент QoL Essentials.","Wähle ein QoL-Essentials-Werkzeug.","Choisissez un outil QoL Essentials.","Scegli uno strumento QoL Essentials."],
 ["QoL — Relógios","Clocks","Relojes","Часы","Zeitmesser","Chronos","Orologi"],
 ["QoL — Lápis temporário","Temporary pencil","Lápiz temporal","Временный карандаш","Temporärer Stift","Crayon temporaire","Matita temporanea"],

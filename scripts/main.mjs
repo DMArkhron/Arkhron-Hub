@@ -41,14 +41,25 @@ async function checkUpdates({manual=false}={}){
   return checking;
 }
 
-async function launch(entry){
+const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
+const MenuBase=HandlebarsApplicationMixin(ApplicationV2);
+class QoLMenu extends MenuBase{
+  static DEFAULT_OPTIONS={id:"arkhron-qol-menu",classes:["arkhron-qol-menu"],window:{title:"QoL Essentials",resizable:true},position:{width:460,height:"auto"}};
+  static PARTS={main:{template:"modules/arkhron-hub/templates/qol-menu.hbs"}};
+  constructor(entry){super();this.entry=entry;}
+  async _prepareContext(){return {heading:tr("Ferramentas do mestre"),hint:tr("Escolha uma ferramenta do QoL Essentials."),actions:availableActions(this.entry,game.modules,context()).map(a=>({...a,label:tr(a.title),hint:tr(a.description)}))};}
+  _onRender(context,options){super._onRender(context,options);for(const button of this.element.querySelectorAll("[data-qol-method]"))button.addEventListener("click",async()=>{const method=button.dataset.qolMethod;await this.close();await launch(this.entry,method);});}
+}
+let qolMenu;
+async function launch(entry,chosen){
   try{
-    let method=entry.method;
-    if(entry.actions){
+    let method=chosen??entry.method;
+    if(entry.id==="arkhron-qol"&&entry.actions&&!chosen){qolMenu??=new QoLMenu(entry);qolMenu.render({force:true});return;}
+    if(entry.actions&&!chosen){
       method=await foundry.applications.api.DialogV2.wait({
         window:{title:tr(entry.title)},
         position:{width:640},
-        content:"<p>"+escape(tr(entry.id==="arkhron-qol"?"Escolha uma ferramenta do QoL Essentials.":"Escolha a ferramenta do Party Inspector."))+"</p>",
+        content:"<p>"+escape(tr("Escolha a ferramenta do Party Inspector."))+"</p>",
         buttons:availableActions(entry,game.modules,context()).map(action=>({action:action.method,label:tr(action.title),icon:action.icon,callback:()=>action.method})),
         rejectClose:false
       });

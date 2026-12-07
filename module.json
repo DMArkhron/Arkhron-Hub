@@ -2,7 +2,7 @@
   "id": "arkhron-hub",
   "title": "Arkhron — Hub",
   "description": "Central scene toolbar for DM Arkhron's integrated modules.",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "authors": [
     {
       "name": "DM Arkhron"
@@ -16,9 +16,10 @@
   "esmodules": [
     "scripts/main.mjs"
   ],
+  "styles":["styles/hub.css"],
   "url": "https://github.com/DMArkhron/Arkhron-Hub",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.1.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.2.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Hub#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Hub/issues"
 }

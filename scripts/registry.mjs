@@ -29,15 +29,16 @@ export const INTEGRATIONS=Object.freeze([
     icon:"fa-solid fa-toolbox",
     method:"openClocks",
     actions:Object.freeze([
-      Object.freeze({method:"openClocks",title:"QoL — Relógios",icon:"fa-solid fa-hourglass-half"}),
-      Object.freeze({method:"togglePencil",title:"QoL — Lápis temporário",icon:"fa-solid fa-pencil",minimumVersion:"0.3.0"}),
-      Object.freeze({method:"masterPing",title:"QoL — Ping do mestre",icon:"fa-solid fa-location-crosshairs",gmOnly:true,minimumVersion:"0.3.0"}),
-      Object.freeze({method:"requestPause",title:"QoL — Pausa de segurança",icon:"fa-solid fa-hand",minimumVersion:"0.3.0"}),
-      Object.freeze({method:"toggleHand",title:"QoL — Levantar / baixar a mão",icon:"fa-solid fa-hand-point-up",minimumVersion:"0.3.1"}),
-      Object.freeze({method:"openHands",title:"QoL — Fila de fala",icon:"fa-solid fa-list-ol",gmOnly:true,minimumVersion:"0.3.1"})
+      Object.freeze({method:"openClocks",title:"QoL — Relógios",description:"Gerencie cronômetros, temporizadores e contadores.",icon:"fa-solid fa-hourglass-half"}),
+      Object.freeze({method:"masterPing",title:"QoL — Ping do mestre",description:"Destaque um local e centralize a visão dos jogadores.",icon:"fa-solid fa-location-crosshairs",gmOnly:true,minimumVersion:"0.3.0"})
     ]),
-    gmOnly:false
+    gmOnly:true
   }),
+  Object.freeze({id:"arkhron-qol",name:"arkhron-hub-qol-player-clocks",title:"QoL — Relógios",icon:"fa-solid fa-hourglass-half",method:"openClocks",playerOnly:true}),
+  Object.freeze({id:"arkhron-qol",name:"arkhron-hub-qol-pencil",title:"QoL — Lápis temporário",icon:"fa-solid fa-pencil",method:"togglePencil",minimumVersion:"0.3.0"}),
+  Object.freeze({id:"arkhron-qol",name:"arkhron-hub-qol-safety",title:"QoL — Pausa de segurança",icon:"fa-solid fa-hand",method:"requestPause",minimumVersion:"0.3.0"}),
+  Object.freeze({id:"arkhron-qol",name:"arkhron-hub-qol-hand",title:"QoL — Levantar / baixar a mão",icon:"fa-solid fa-hand-point-up",method:"toggleHand",minimumVersion:"0.3.1"}),
+  Object.freeze({id:"arkhron-qol",name:"arkhron-hub-qol-queue",title:"QoL — Fila de fala",icon:"fa-solid fa-list-ol",method:"openHands",gmOnly:true,minimumVersion:"0.3.1"}),
   Object.freeze({
     id:"arkhron-survival",
     name:"arkhron-hub-survival",
@@ -56,7 +57,7 @@ export function availableActions(entry,modules,{isGM=false}={}){
 }
 export function availableIntegrations(modules,{isGM=false,systemId=""}={}){
   return INTEGRATIONS.filter(entry=>
-    modules.get(entry.id)?.active===true&&(!entry.gmOnly||isGM)&&(!entry.system||entry.system===systemId)&&meetsVersion(modules.get(entry.id)?.version,entry.minimumVersion)&&modules.get(entry.id)?.api?.isToolEnabled?.(entry.method)!==false
+    modules.get(entry.id)?.active===true&&(!entry.gmOnly||isGM)&&(!entry.playerOnly||!isGM)&&(!entry.system||entry.system===systemId)&&meetsVersion(modules.get(entry.id)?.version,entry.minimumVersion)&&modules.get(entry.id)?.api?.isToolEnabled?.(entry.method)!==false
   );
 }
 

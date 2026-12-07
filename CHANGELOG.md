@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.2
+- Responsive GM toolbox cards with translated descriptions; direct shared player actions, separate GM speaking queue and raise-hand buttons.
+
 ## 0.8.1
 - One QoL toolbox button with a permission-aware menu; separate raise-hand and speaking queue actions.
 

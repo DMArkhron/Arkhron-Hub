@@ -55,9 +55,13 @@ test("QoL clocks are universal and available to players when active",async()=>{
 });
 test("new QoL tools stay in the Hub, with GM-only enhanced ping",()=>{
  const modules=new Map([["arkhron-qol",{active:true,version:"0.3.1",api:{isToolEnabled:method=>method!=="requestPause"}}]]);
- const entries=availableIntegrations(modules,{isGM:false});assert.equal(entries.length,1);
- assert.deepEqual(availableActions(entries[0],modules,{isGM:false}).map(x=>x.method),["openClocks","togglePencil","toggleHand"]);
- assert.deepEqual(availableActions(entries[0],modules,{isGM:true}).map(x=>x.method),["openClocks","togglePencil","masterPing","toggleHand","openHands"]);
+ const playerEntries=availableIntegrations(modules,{isGM:false});
+ assert.deepEqual(playerEntries.map(x=>x.method),["openClocks","togglePencil","toggleHand"]);
+ assert.ok(playerEntries.every(x=>!x.actions));
+ const gmEntries=availableIntegrations(modules,{isGM:true});
+ assert.deepEqual(availableActions(gmEntries[0],modules,{isGM:true}).map(x=>x.method),["openClocks","masterPing"]);
+ assert.deepEqual(gmEntries.slice(1).map(x=>x.method),["togglePencil","toggleHand","openHands"]);
+ assert.equal(gmEntries.find(x=>x.method==="openHands").gmOnly,true);
 });
 test("Survival is available to players and GMs only in D&D5e",async()=>{
   const modules=new Map([["arkhron-survival",{active:true,api:{openRest:()=>{}}}]]);
