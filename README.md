@@ -1,4 +1,6 @@
-# Arkhron — Hub v0.8.4
+# Arkhron — Hub v0.8.5
+
+Added Bastion Manager integration for D&D5e, available to GMs and players when the module is active.
 
 English is the default interface language for new users. Existing language preferences are preserved.
 
@@ -21,7 +23,7 @@ Instale pelo manifest:
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 ```
 
-Ou baixe o [ZIP v0.8.4](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.4.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
+Ou baixe o [ZIP v0.8.5](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.5.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
 
 O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.3.1 e Party Inspector para 0.4.1 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.5
+- Added Bastion Manager integration for D&D5e and update checks.
+
 ## 0.8.4
 - Short module and tool names in all seven locales, without repeated brand prefixes.
 

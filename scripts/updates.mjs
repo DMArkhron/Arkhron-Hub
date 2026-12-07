@@ -4,7 +4,8 @@ export const UPDATE_CATALOG=Object.freeze({
   "arkhron-map-pins":Object.freeze({title:"Arkhron — Map Pins",repository:"Arkhron-Map-Pins"}),
   "arkhron-party-inspector":Object.freeze({title:"Arkhron [D&D5e] — Party Inspector",repository:"Arkhron-Party-Inspector"}),
   "arkhron-qol":Object.freeze({title:"Arkhron — QoL Essentials",repository:"Arkhron-QoL-Essentials"}),
-  "arkhron-survival":Object.freeze({title:"Arkhron [D&D5e] — Survival & Rest",repository:"Arkhron-Survival-Rest"})
+  "arkhron-survival":Object.freeze({title:"Arkhron [D&D5e] — Survival & Rest",repository:"Arkhron-Survival-Rest"}),
+  "arkhron-bastion-manager":Object.freeze({title:"Arkhron [D&D5e] — Bastion Manager",repository:"Arkhron-Bastion-Manager"})
 });
 export function manifestUrl(entry){
   return "https://raw.githubusercontent.com/DMArkhron/"+entry.repository+"/main/module.json";

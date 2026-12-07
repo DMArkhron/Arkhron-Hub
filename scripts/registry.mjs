@@ -46,6 +46,16 @@ export const INTEGRATIONS=Object.freeze([
     method:"openRest",
     gmOnly:false,
     system:"dnd5e"
+  }),
+  Object.freeze({
+    id:"arkhron-bastion-manager",
+    name:"arkhron-hub-bastions",
+    title:"Bastion Manager",
+    icon:"fa-solid fa-chess-rook",
+    method:"openBastions",
+    gmOnly:false,
+    system:"dnd5e",
+    minimumVersion:"0.1.0"
   })
 ]);
 
