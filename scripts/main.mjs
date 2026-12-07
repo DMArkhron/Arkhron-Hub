@@ -1,4 +1,4 @@
-import {INTEGRATIONS,buildControl,launchIntegration} from "./registry.mjs";
+import {INTEGRATIONS,buildControl,launchIntegration,availableActions} from "./registry.mjs";
 import {linkedPackages,checkPackages,shouldCheck} from "./updates.mjs";
 
 import {LANGUAGES,translate} from "./i18n.mjs";
@@ -48,8 +48,8 @@ async function launch(entry){
       method=await foundry.applications.api.DialogV2.wait({
         window:{title:tr(entry.title)},
         position:{width:640},
-        content:"<p>"+escape(tr("Escolha a ferramenta do Party Inspector."))+"</p>",
-        buttons:entry.actions.map(action=>({action:action.method,label:tr(action.title),icon:action.icon,callback:()=>action.method})),
+        content:"<p>"+escape(tr(entry.id==="arkhron-qol"?"Escolha uma ferramenta do QoL Essentials.":"Escolha a ferramenta do Party Inspector."))+"</p>",
+        buttons:availableActions(entry,game.modules,context()).map(action=>({action:action.method,label:tr(action.title),icon:action.icon,callback:()=>action.method})),
         rejectClose:false
       });
       if(!method)return;

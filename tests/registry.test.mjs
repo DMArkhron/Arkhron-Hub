@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {availableIntegrations,buildControl,launchIntegration,INTEGRATIONS} from "../scripts/registry.mjs";
+import {availableIntegrations,availableActions,buildControl,launchIntegration,INTEGRATIONS} from "../scripts/registry.mjs";
 
 const both=()=>new Map([
   ["arkhron-map-pins",{active:true,api:{openAtlas:()=>{}}}],
@@ -54,9 +54,10 @@ test("QoL clocks are universal and available to players when active",async()=>{
   assert.deepEqual(await launchIntegration(entries[0],modules,context),{ok:true});
 });
 test("new QoL tools stay in the Hub, with GM-only enhanced ping",()=>{
- const modules=new Map([["arkhron-qol",{active:true,version:"0.3.0",api:{isToolEnabled:method=>method!=="requestPause"}}]]);
- assert.deepEqual(availableIntegrations(modules,{isGM:false}).map(x=>x.method),["openClocks","togglePencil","toggleHand"]);
- assert.deepEqual(availableIntegrations(modules,{isGM:true}).map(x=>x.method),["openClocks","togglePencil","masterPing","toggleHand"]);
+ const modules=new Map([["arkhron-qol",{active:true,version:"0.3.1",api:{isToolEnabled:method=>method!=="requestPause"}}]]);
+ const entries=availableIntegrations(modules,{isGM:false});assert.equal(entries.length,1);
+ assert.deepEqual(availableActions(entries[0],modules,{isGM:false}).map(x=>x.method),["openClocks","togglePencil","toggleHand"]);
+ assert.deepEqual(availableActions(entries[0],modules,{isGM:true}).map(x=>x.method),["openClocks","togglePencil","masterPing","toggleHand","openHands"]);
 });
 test("Survival is available to players and GMs only in D&D5e",async()=>{
   const modules=new Map([["arkhron-survival",{active:true,api:{openRest:()=>{}}}]]);

@@ -1,6 +1,13 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
 const languageIndex=language=>(Object.hasOwn(LANGUAGES,language)?Object.keys(LANGUAGES).indexOf(language):Object.keys(LANGUAGES).indexOf("en"));
 const rows=[
+["Escolha uma ferramenta do QoL Essentials.","Choose a QoL Essentials tool.","Elige una herramienta de QoL Essentials.","Выберите инструмент QoL Essentials.","Wähle ein QoL-Essentials-Werkzeug.","Choisissez un outil QoL Essentials.","Scegli uno strumento QoL Essentials."],
+["QoL — Relógios","Clocks","Relojes","Часы","Zeitmesser","Chronos","Orologi"],
+["QoL — Lápis temporário","Temporary pencil","Lápiz temporal","Временный карандаш","Temporärer Stift","Crayon temporaire","Matita temporanea"],
+["QoL — Ping do mestre","GM ping","Ping del DJ","Сигнал ведущего","SL-Ping","Ping du MJ","Ping GM"],
+["QoL — Pausa de segurança","Safety pause","Pausa de seguridad","Пауза безопасности","Sicherheitspause","Pause de sécurité","Pausa di sicurezza"],
+["QoL — Levantar / baixar a mão","Raise / lower hand","Levantar / bajar la mano","Поднять / опустить руку","Hand heben / senken","Lever / baisser la main","Alza / abbassa la mano"],
+["QoL — Fila de fala","Speaking queue","Cola de palabra","Очередь на слово","Redeliste","File de parole","Coda di parola"],
 ["QoL Essentials — Lápis temporário","QoL Essentials — Temporary pencil","QoL Essentials — Lápiz temporal","QoL Essentials — Временный карандаш","QoL Essentials — Temporärer Stift","QoL Essentials — Crayon temporaire","QoL Essentials — Matita temporanea"],
 ["QoL Essentials — Ping do mestre","QoL Essentials — GM ping","QoL Essentials — Ping del DJ","QoL Essentials — Сигнал ведущего","QoL Essentials — SL-Ping","QoL Essentials — Ping du MJ","QoL Essentials — Ping GM"],
 ["QoL Essentials — Pausa de segurança","QoL Essentials — Safety pause","QoL Essentials — Pausa de seguridad","QoL Essentials — Пауза безопасности","QoL Essentials — Sicherheitspause","QoL Essentials — Pause de sécurité","QoL Essentials — Pausa di sicurezza"],

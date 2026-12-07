@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1
+- One QoL toolbox button with a permission-aware menu; separate raise-hand and speaking queue actions.
+
 ## 0.8.0
 - New authorized QoL shortcuts for temporary drawings, enhanced GM pings, safety pause and speaking queue.
 
