@@ -4,7 +4,7 @@ export const INTEGRATIONS=Object.freeze([
   Object.freeze({
     id:"arkhron-map-pins",
     name:"arkhron-hub-map-pins",
-    title:"Arkhron — Map Pins",
+    title:"Map Pins",
     icon:"fa-solid fa-map-location-dot",
     method:"openAtlas",
     gmOnly:false
@@ -15,9 +15,9 @@ export const INTEGRATIONS=Object.freeze([
     title:"Party Inspector",
     icon:"fa-solid fa-people-group",
     actions:Object.freeze([
-      Object.freeze({method:"openBoard",title:"Party Inspector — Grupo",icon:"fa-solid fa-people-group"}),
-      Object.freeze({method:"openQuick",title:"Party Inspector — Token",icon:"fa-solid fa-address-card"}),
-      Object.freeze({method:"openSettings",title:"Party Inspector — Configurar campos",icon:"fa-solid fa-sliders"})
+      Object.freeze({method:"openBoard",title:"Grupo",icon:"fa-solid fa-people-group"}),
+      Object.freeze({method:"openQuick",title:"Token",icon:"fa-solid fa-address-card"}),
+      Object.freeze({method:"openSettings",title:"Configurar campos",icon:"fa-solid fa-sliders"})
     ]),
     gmOnly:true,
     system:"dnd5e"
@@ -29,19 +29,19 @@ export const INTEGRATIONS=Object.freeze([
     icon:"fa-solid fa-toolbox",
     method:"openClocks",
     actions:Object.freeze([
-      Object.freeze({method:"openClocks",title:"QoL — Relógios",description:"Gerencie cronômetros, temporizadores e contadores.",icon:"fa-solid fa-hourglass-half"}),
-      Object.freeze({method:"masterPing",title:"QoL — Ping do mestre",description:"Destaque um local e centralize a visão dos jogadores.",icon:"fa-solid fa-location-crosshairs",gmOnly:true,minimumVersion:"0.3.0"}),
-      Object.freeze({method:"togglePencil",title:"QoL — Lápis temporário",icon:"fa-solid fa-pencil",minimumVersion:"0.3.0"}),
-      Object.freeze({method:"requestPause",title:"QoL — Pausa de segurança",icon:"fa-solid fa-hand",minimumVersion:"0.3.0"}),
-      Object.freeze({method:"toggleHand",title:"QoL — Levantar / baixar a mão",icon:"fa-solid fa-hand-point-up",minimumVersion:"0.3.1"}),
-      Object.freeze({method:"openHands",title:"QoL — Fila de fala",icon:"fa-solid fa-list-ol",gmOnly:true,minimumVersion:"0.3.1"})
+      Object.freeze({method:"openClocks",title:"Relógios",description:"Gerencie cronômetros, temporizadores e contadores.",icon:"fa-solid fa-hourglass-half"}),
+      Object.freeze({method:"masterPing",title:"Ping do mestre",description:"Destaque um local e centralize a visão dos jogadores.",icon:"fa-solid fa-location-crosshairs",gmOnly:true,minimumVersion:"0.3.0"}),
+      Object.freeze({method:"togglePencil",title:"Lápis temporário",icon:"fa-solid fa-pencil",minimumVersion:"0.3.0"}),
+      Object.freeze({method:"requestPause",title:"Pausa de segurança",icon:"fa-solid fa-hand",minimumVersion:"0.3.0"}),
+      Object.freeze({method:"toggleHand",title:"Levantar / baixar a mão",icon:"fa-solid fa-hand-point-up",minimumVersion:"0.3.1"}),
+      Object.freeze({method:"openHands",title:"Fila de fala",icon:"fa-solid fa-list-ol",gmOnly:true,minimumVersion:"0.3.1"})
     ]),
     gmOnly:false
   }),
   Object.freeze({
     id:"arkhron-survival",
     name:"arkhron-hub-survival",
-    title:"Survival & Rest — Sobrevivência",
+    title:"Survival & Rest",
     icon:"fa-solid fa-campground",
     method:"openRest",
     gmOnly:false,

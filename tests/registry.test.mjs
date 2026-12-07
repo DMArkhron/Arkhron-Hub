@@ -1,6 +1,11 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {availableIntegrations,availableActions,buildControl,launchIntegration,INTEGRATIONS} from "../scripts/registry.mjs";
+import {LANGUAGES,translate} from "../scripts/i18n.mjs";
+test("toolbar labels are short in all seven languages",()=>{
+ assert.deepEqual(INTEGRATIONS.map(e=>e.title),["Map Pins","Party Inspector","QoL Essentials","Survival & Rest"]);
+ for(const lang of Object.keys(LANGUAGES))for(const e of INTEGRATIONS)for(const a of e.actions??[])assert.ok(!/^(Arkhron|QoL —|Party Inspector —)/.test(translate(a.title,lang)));
+});
 
 const both=()=>new Map([
   ["arkhron-map-pins",{active:true,api:{openAtlas:()=>{}}}],

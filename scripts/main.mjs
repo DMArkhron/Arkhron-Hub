@@ -95,7 +95,7 @@ Hooks.on("getSceneControlButtons",controls=>{
   const order=Math.max(-1,...orders)+1;
   const gm=context().isGM;
   const group=buildControl(game.modules,context(),launch,order)??(gm?{name:ID,title:"Arkhron — Hub",icon:"fa-solid fa-dragon",order,visible:true,tools:{}}:null);
-  if(group&&gm)group.tools["arkhron-hub-updates"]={name:"arkhron-hub-updates",title:tr("Verificar atualizações Arkhron"),icon:"fa-solid fa-arrows-rotate",order:Object.keys(group.tools).length,button:true,visible:true,onChange:()=>checkUpdates({manual:true})};
+  if(group&&gm)group.tools["arkhron-hub-updates"]={name:"arkhron-hub-updates",title:tr("Verificar atualizações"),icon:"fa-solid fa-arrows-rotate",order:Object.keys(group.tools).length,button:true,visible:true,onChange:()=>checkUpdates({manual:true})};
   if(group){for(const tool of Object.values(group.tools))tool.title=tr(tool.title);controls[ID]=group;}
 });
 Hooks.once("init",()=>{game.settings.register(ID,"language",{name:"Arkhron Hub — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский • Deutsch • Français • Italiano",scope:"client",config:true,type:String,choices:LANGUAGES,default:"en",requiresReload:true});game.settings.register(ID,"lastCheckVersion",{scope:"client",config:false,type:Object,default:{}});});

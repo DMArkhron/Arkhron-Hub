@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.4
+- Short module and tool names in all seven locales, without repeated brand prefixes.
+
 ## 0.8.3
 - Role-aware third toolbar column for QoL and Party Inspector; unified window styling across Arkhron modules.
 
