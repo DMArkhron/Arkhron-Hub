@@ -29,6 +29,15 @@ export const INTEGRATIONS=Object.freeze([
     icon:"fa-solid fa-hourglass-half",
     method:"openClocks",
     gmOnly:false
+  }),
+  Object.freeze({
+    id:"arkhron-survival",
+    name:"arkhron-hub-survival",
+    title:"Survival & Rest — Sobrevivência",
+    icon:"fa-solid fa-campground",
+    method:"openRest",
+    gmOnly:false,
+    system:"dnd5e"
   })
 ]);
 

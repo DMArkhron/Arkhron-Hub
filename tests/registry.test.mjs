@@ -53,3 +53,12 @@ test("QoL clocks are universal and available to players when active",async()=>{
   assert.equal(entries[0].method,"openClocks");
   assert.deepEqual(await launchIntegration(entries[0],modules,context),{ok:true});
 });
+test("Survival is available to players and GMs only in D&D5e",async()=>{
+  const modules=new Map([["arkhron-survival",{active:true,api:{openRest:()=>{}}}]]);
+  const ctx={isGM:false,systemId:"dnd5e"};
+  const entries=availableIntegrations(modules,ctx);
+  assert.equal(entries.length,1);
+  assert.equal(entries[0].method,"openRest");
+  assert.deepEqual(await launchIntegration(entries[0],modules,ctx),{ok:true});
+  assert.equal(availableIntegrations(modules,{isGM:true,systemId:"old-dragon"}).length,0);
+});

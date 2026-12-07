@@ -3,7 +3,8 @@
 export const UPDATE_CATALOG=Object.freeze({
   "arkhron-map-pins":Object.freeze({title:"Arkhron — Map Pins",repository:"Arkhron-Map-Pins"}),
   "arkhron-party-inspector":Object.freeze({title:"Arkhron — Party Inspector",repository:"Arkhron-Party-Inspector"}),
-  "arkhron-qol":Object.freeze({title:"Arkhron — QoL Essentials",repository:"Arkhron-QoL-Essentials"})
+  "arkhron-qol":Object.freeze({title:"Arkhron — QoL Essentials",repository:"Arkhron-QoL-Essentials"}),
+  "arkhron-survival":Object.freeze({title:"Arkhron — Survival & Rest",repository:"Arkhron-Survival-Rest"})
 });
 export function manifestUrl(entry){
   return "https://raw.githubusercontent.com/DMArkhron/"+entry.repository+"/main/module.json";

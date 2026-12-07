@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- Survival & Rest: atalho de acampamento para mestres e jogadores em D&D5e, integrado à central de atualizações e aos sete idiomas.
+
 ## 0.6.1
 - Party Inspector agora usa um único ícone com menu de acesso ao Grupo, Token e Configuração de campos.
 - Preserva os sete idiomas e a restrição de acesso do mestre.
