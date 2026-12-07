@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1
+- Identificação dos módulos exclusivos de D&D5e na central de atualizações, sem alterar IDs.
+
 ## 0.7.0
 - Survival & Rest: atalho de acampamento para mestres e jogadores em D&D5e, integrado à central de atualizações e aos sete idiomas.
 
