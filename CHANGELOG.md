@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.3
+- Role-aware third toolbar column for QoL and Party Inspector; unified window styling across Arkhron modules.
+
 ## 0.8.2
 - Responsive GM toolbox cards with translated descriptions; direct shared player actions, separate GM speaking queue and raise-hand buttons.
 

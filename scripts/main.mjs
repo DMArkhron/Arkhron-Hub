@@ -1,4 +1,5 @@
 import {INTEGRATIONS,buildControl,launchIntegration,availableActions} from "./registry.mjs";
+import {flyoutPosition} from "./flyout.mjs";
 import {linkedPackages,checkPackages,shouldCheck} from "./updates.mjs";
 
 import {LANGUAGES,translate} from "./i18n.mjs";
@@ -41,30 +42,40 @@ async function checkUpdates({manual=false}={}){
   return checking;
 }
 
-const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
-const MenuBase=HandlebarsApplicationMixin(ApplicationV2);
-class QoLMenu extends MenuBase{
-  static DEFAULT_OPTIONS={id:"arkhron-qol-menu",classes:["arkhron-qol-menu"],window:{title:"QoL Essentials",resizable:true},position:{width:460,height:"auto"}};
-  static PARTS={main:{template:"modules/arkhron-hub/templates/qol-menu.hbs"}};
-  constructor(entry){super();this.entry=entry;}
-  async _prepareContext(){return {heading:tr("Ferramentas do mestre"),hint:tr("Escolha uma ferramenta do QoL Essentials."),actions:availableActions(this.entry,game.modules,context()).map(a=>({...a,label:tr(a.title),hint:tr(a.description)}))};}
-  _onRender(context,options){super._onRender(context,options);for(const button of this.element.querySelectorAll("[data-qol-method]"))button.addEventListener("click",async()=>{const method=button.dataset.qolMethod;await this.close();await launch(this.entry,method);});}
+let flyout=null,flyoutAnchor=null,flyoutEntry=null;
+function closeFlyout(){flyoutAnchor?.removeAttribute("aria-expanded");flyoutAnchor?.classList.remove("ah-submenu-open");flyout?.remove();flyout=null;flyoutAnchor=null;flyoutEntry=null;}
+function toolAnchor(entry,event){
+  const target=event?.target?.closest?.("button,[data-tool]");
+  if(target&&target.isConnected)return target;
+  const name=CSS.escape(entry.name);
+  return document.querySelector('#scene-controls [data-tool="'+name+'"], #scene-controls [data-action="'+name+'"], #scene-controls [data-control="'+name+'"]');
 }
-let qolMenu;
+function positionFlyout(){
+  if(!flyout)return;
+  if(!flyoutAnchor?.isConnected){closeFlyout();return;}
+  const r=flyoutAnchor.getBoundingClientRect(),p=flyoutPosition(r,{width:innerWidth,height:innerHeight},flyout.children.length);
+  flyout.style.left=p.x+"px";flyout.style.top=p.y+"px";flyout.style.setProperty("--ah-tool-size",p.size+"px");
+}
+function showFlyout(entry,event){
+  if(flyoutEntry===entry){closeFlyout();return;}
+  closeFlyout();
+  const anchor=toolAnchor(entry,event);if(!anchor)return;
+  const actions=availableActions(entry,game.modules,context());if(!actions.length)return;
+  flyout=document.createElement("nav");flyout.className="ah-tool-flyout";flyout.setAttribute("aria-label",tr(entry.title));
+  flyoutEntry=entry;flyoutAnchor=anchor;anchor.setAttribute("aria-expanded","true");anchor.classList.add("ah-submenu-open");
+  for(const action of actions){
+    const button=document.createElement("button");button.type="button";button.className="ah-flyout-button";button.title=tr(action.title);button.dataset.tooltip=tr(action.title);button.dataset.tooltipDirection="RIGHT";button.setAttribute("aria-label",tr(action.title));
+    const icon=document.createElement("i");icon.className=action.icon;icon.setAttribute("aria-hidden","true");button.append(icon);
+    button.addEventListener("click",e=>{e.stopPropagation();closeFlyout();void launch(entry,action.method);});
+    flyout.append(button);
+  }
+  document.body.append(flyout);positionFlyout();
+}
 async function launch(entry,chosen){
   try{
-    let method=chosen??entry.method;
-    if(entry.id==="arkhron-qol"&&entry.actions&&!chosen){qolMenu??=new QoLMenu(entry);qolMenu.render({force:true});return;}
-    if(entry.actions&&!chosen){
-      method=await foundry.applications.api.DialogV2.wait({
-        window:{title:tr(entry.title)},
-        position:{width:640},
-        content:"<p>"+escape(tr("Escolha a ferramenta do Party Inspector."))+"</p>",
-        buttons:availableActions(entry,game.modules,context()).map(action=>({action:action.method,label:tr(action.title),icon:action.icon,callback:()=>action.method})),
-        rejectClose:false
-      });
-      if(!method)return;
-    }
+    const method=typeof chosen==="string"?chosen:entry.method;
+    if(entry.actions&&typeof chosen!=="string"){showFlyout(entry,chosen);return;}
+    closeFlyout();
     const result=await launchIntegration(entry,game.modules,context(),method);
     if(!result.ok){
       const message=result.reason==="not-ready"
@@ -88,4 +99,11 @@ Hooks.on("getSceneControlButtons",controls=>{
   if(group){for(const tool of Object.values(group.tools))tool.title=tr(tool.title);controls[ID]=group;}
 });
 Hooks.once("init",()=>{game.settings.register(ID,"language",{name:"Arkhron Hub — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский • Deutsch • Français • Italiano",scope:"client",config:true,type:String,choices:LANGUAGES,default:"en",requiresReload:true});game.settings.register(ID,"lastCheckVersion",{scope:"client",config:false,type:Object,default:{}});});
-Hooks.once("ready",()=>{if(context().isGM)void checkUpdates();});
+Hooks.once("ready",()=>{
+ document.addEventListener("pointerdown",e=>{if(flyout&&!flyout.contains(e.target)&&!flyoutAnchor?.contains(e.target))closeFlyout();},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&flyout)closeFlyout();},true);
+ window.addEventListener("resize",positionFlyout);
+ Hooks.on("canvasTearDown",closeFlyout);
+ Hooks.on("renderSceneControls",()=>{if(!flyout)return;if(!flyoutAnchor?.isConnected){const next=toolAnchor(flyoutEntry);if(!next){closeFlyout();return;}flyoutAnchor=next;next.setAttribute("aria-expanded","true");next.classList.add("ah-submenu-open");}positionFlyout();});
+ if(context().isGM)void checkUpdates();
+});
