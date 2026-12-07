@@ -1,6 +1,10 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
 const languageIndex=language=>(Object.hasOwn(LANGUAGES,language)?Object.keys(LANGUAGES).indexOf(language):Object.keys(LANGUAGES).indexOf("en"));
 const rows=[
+["QoL Essentials — Lápis temporário","QoL Essentials — Temporary pencil","QoL Essentials — Lápiz temporal","QoL Essentials — Временный карандаш","QoL Essentials — Temporärer Stift","QoL Essentials — Crayon temporaire","QoL Essentials — Matita temporanea"],
+["QoL Essentials — Ping do mestre","QoL Essentials — GM ping","QoL Essentials — Ping del DJ","QoL Essentials — Сигнал ведущего","QoL Essentials — SL-Ping","QoL Essentials — Ping du MJ","QoL Essentials — Ping GM"],
+["QoL Essentials — Pausa de segurança","QoL Essentials — Safety pause","QoL Essentials — Pausa de seguridad","QoL Essentials — Пауза безопасности","QoL Essentials — Sicherheitspause","QoL Essentials — Pause de sécurité","QoL Essentials — Pausa di sicurezza"],
+["QoL Essentials — Levantar mão / fila de fala","QoL Essentials — Raise hand / speaking queue","QoL Essentials — Levantar mano / cola de palabra","QoL Essentials — Поднять руку / очередь","QoL Essentials — Hand heben / Redeliste","QoL Essentials — Main levée / file de parole","QoL Essentials — Alza mano / coda di parola"],
 ["Survival & Rest — Sobrevivência","Survival & Rest","Survival & Rest — Supervivencia","Survival & Rest — Выживание","Survival & Rest — Überleben","Survival & Rest — Survie","Survival & Rest — Sopravvivenza"],
 ["Escolha a ferramenta do Party Inspector.","Choose a Party Inspector tool.","Elige una herramienta de Party Inspector.","Выберите инструмент Party Inspector.","Wähle ein Party-Inspector-Werkzeug.","Choisissez un outil Party Inspector.","Scegli uno strumento di Party Inspector."],
 ["Party Inspector — Grupo","Party Inspector — Party","Party Inspector — Grupo","Party Inspector — Группа","Party Inspector — Gruppe","Party Inspector — Groupe","Party Inspector — Gruppo"],

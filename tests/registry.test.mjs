@@ -53,6 +53,11 @@ test("QoL clocks are universal and available to players when active",async()=>{
   assert.equal(entries[0].method,"openClocks");
   assert.deepEqual(await launchIntegration(entries[0],modules,context),{ok:true});
 });
+test("new QoL tools stay in the Hub, with GM-only enhanced ping",()=>{
+ const modules=new Map([["arkhron-qol",{active:true,version:"0.3.0",api:{isToolEnabled:method=>method!=="requestPause"}}]]);
+ assert.deepEqual(availableIntegrations(modules,{isGM:false}).map(x=>x.method),["openClocks","togglePencil","toggleHand"]);
+ assert.deepEqual(availableIntegrations(modules,{isGM:true}).map(x=>x.method),["openClocks","togglePencil","masterPing","toggleHand"]);
+});
 test("Survival is available to players and GMs only in D&D5e",async()=>{
   const modules=new Map([["arkhron-survival",{active:true,api:{openRest:()=>{}}}]]);
   const ctx={isGM:false,systemId:"dnd5e"};

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- New authorized QoL shortcuts for temporary drawings, enhanced GM pings, safety pause and speaking queue.
+
 ## 0.7.2
 - English is the default language for new users; existing preferences remain unchanged.
 
