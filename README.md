@@ -1,50 +1,64 @@
-# Arkhron — Hub v0.8.5
+# 🐉 Arkhron — Hub — Foundry VTT
 
-Added Bastion Manager integration for D&D5e, available to GMs and players when the module is active.
+Reúna os atalhos dos módulos Arkhron em um grupo de controles na barra da cena.
 
-English is the default interface language for new users. Existing language preferences are preserved.
+## ✨ Por que usar?
 
-QoL Essentials and Party Inspector use a third toolbar column anchored to their Hub icons. Tools are filtered by role; GM-only pings and the speaking queue remain separate from shared tools. All integrated Arkhron applications inherit shared window styling.
+Encontre as ferramentas da mesa em um único lugar e acompanhe quais módulos integrados têm atualização disponível.
 
-Central de atalhos para Foundry VTT V14. Adiciona um grupo nativo de controles à barra de ferramentas da cena, identificado por um dragão.
+## 🎯 Principais recursos
 
-## Integrações iniciais
+- 🐉 **Central de atalhos** — Abra as ferramentas integradas pelo ícone do dragão.
+- 👥 **Acesso por função** — A barra mostra as ações disponíveis ao mestre ou ao jogador conforme a integração.
+- 🔄 **Central de atualizações** — Consulte versões dos módulos integrados, inclusive dos que estiverem desativados no mundo.
+- 🎨 **Interface compartilhada** — Os aplicativos integrados usam o estilo de janelas do Hub.
 
-| Módulo | Ação | Disponibilidade |
-|---|---|---|
-| Arkhron — Map Pins | Abre o Atlas | Mestre e jogadores, quando ativo |
-| Arkhron [D&D5e] — Party Inspector | Um único botão abre um menu: Grupo, resumo de token e configuração de campos | Mestre, D&D5e, quando ativo |
-| Arkhron — QoL Essentials | Relógios da sessão | Mestre e jogadores, quando ativo |
-| Arkhron [D&D5e] — Survival & Rest | Painel de sobrevivência e descanso | Mestre e jogadores, D&D5e, quando ativo |
+## ⚙️ Compatibilidade
 
-Instale pelo manifest:
+| Requisito | Versão |
+| --- | --- |
+| Foundry VTT | 14 |
+| Arkhron — Hub | 0.8.5 |
 
-```
+## 📦 Instalação
+
+1. Na tela inicial do Foundry, abra **Módulos Adicionais → Instalar Módulo**.
+2. Cole o endereço abaixo no campo **Manifest URL**.
+3. Clique em **Instalar** e aguarde o download.
+4. Abra o mundo e ative o **Arkhron — Hub** em **Gerenciar Módulos**.
+
+```text
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 ```
 
-Ou baixe o [ZIP v0.8.5](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.5.zip) e extraia a pasta `arkhron-hub` em `Data/modules`. Habilite o Hub e os módulos desejados e recarregue o mundo. Clique no dragão na barra lateral esquerda e escolha o ícone do módulo.
+### Instalação manual
 
-O Hub não instala nem ativa outros módulos. Os módulos integrados exigem o Hub como dependência obrigatória e não criam botões em outras abas de ferramentas. Atualize Map Pins para 0.3.1 e Party Inspector para 0.4.1 ou superior para eliminar os atalhos antigos. Módulos desativados não aparecem e as permissões são preservadas.
+1. Baixe o [ZIP da versão 0.8.5](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.5.zip).
+2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-hub`.
+3. Confira se o manifesto está em `Data/modules/arkhron-hub/module.json`.
+4. Abra o Foundry e ative o módulo no mundo.
 
-## Vincular futuramente
+## 🎮 Primeiros passos
 
-A lista de integrações fica em `scripts/registry.mjs`. Somente módulos explicitamente cadastrados aparecem. Todo novo módulo Arkhron autorizado deve declarar `arkhron-hub` em `relationships.requires` com seu manifest e versão mínima, expor API pública para cada ação e registrar todos os seus botões de ferramentas exclusivamente no Hub. Não adicione botões independentes via `getSceneControlButtons` nos módulos integrados. Para cada ação, defina ID, nome exclusivo, título, ícone, método público e restrições de acesso; atualize os testes. Toda integração que possua interface deve seguir o [padrão obrigatório de sete idiomas](LOCALIZATION.md).
+- Ative o Hub e os módulos desejados em **Gerenciar Módulos**.
+- Na barra da cena, selecione o dragão e clique no ícone da integração.
+- Use o botão de setas circulares para consultar atualizações. Instale-as pela tela inicial do Foundry.
 
-## Central de atualizações
+Integrações incluem Map Pins, Party Inspector, QoL Essentials, Survival & Rest e Bastion Manager. Para desenvolver uma integração, consulte `scripts/registry.mjs`, `scripts/updates.mjs` e o [guia de localização](LOCALIZATION.md). Testes: `node --test tests/*.test.mjs`.
 
-Na primeira entrada do mestre após atualizar o Hub, o módulo compara as versões instaladas dos módulos integrados com seus manifests oficiais, mesmo quando desativados no mundo. O botão de setas circulares na aba Hub repete a consulta. Pacotes ausentes permanecem opcionais; falhas e atualizações pendentes são sinalizadas novamente na próxima entrada.
+## 🔄 Atualizações
 
-O procedimento não instala ou sobrescreve arquivos durante um mundo ativo. Para aplicar as versões indicadas, volte à tela de configuração do Foundry, em Módulos Adicionais, e utilize a atualização nativa. Novas integrações devem também ser cadastradas no catálogo `scripts/updates.mjs`.
+Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Confira a compatibilidade do manifesto e consulte as [releases](https://github.com/DMArkhron/Arkhron-Hub/releases) quando houver notas da versão.
 
-## Testes
+## 🐛 Problemas e sugestões
 
-```sh
-node --test tests/*.test.mjs
-```
+Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Hub/issues) e inclua, quando possível:
 
-A interface requer validação dentro do Foundry V14.
+- As versões do Foundry, do sistema de jogo e do módulo.
+- Os passos para reproduzir o problema.
+- Uma captura de tela ou mensagem relevante.
+- Os outros módulos ativos no mundo.
 
-## Idioma / Language
+## 👤 Créditos
 
-Em Configurações do jogo → Configurar módulos, escolha o idioma individual deste módulo: Português (Brasil), English, Español, Русский, Deutsch, Français ou Italiano. Recarregue o mundo quando solicitado. Nomes e conteúdo criados pelo mestre são preservados.
+**Desenvolvido por DM Arkhron** como módulo independente para o Foundry VTT.
