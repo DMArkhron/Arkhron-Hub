@@ -1,3 +1,7 @@
+## 0.8.7
+
+- Mantém uma ferramenta selecionável ativa no grupo do Hub, evitando erros ao alternar os controles de cena.
+
 # Changelog
 
 ## 0.8.5
