@@ -1,14 +1,15 @@
 // The client-side world can inspect manifests, not install server packages.
 // Keep the allowlist of update sources next to the Hub integration registry.
 export const UPDATE_CATALOG=Object.freeze({
+  "arkhron-harvest":Object.freeze({title:"Arkhron [D&D5e] — Harvesting & Herbs",repository:"Arkhron-DnD5e-Harvesting-and-Herbs",manifest:"https://github.com/DMArkhron/Arkhron-DnD5e-Harvesting-and-Herbs/releases/latest/download/module.json"}),
   "arkhron-map-pins":Object.freeze({title:"Arkhron — Map Pins",repository:"Arkhron-Map-Pins"}),
-  "arkhron-party-inspector":Object.freeze({title:"Arkhron [D&D5e] — Party Inspector",repository:"Arkhron-Party-Inspector"}),
+  "arkhron-party-inspector":Object.freeze({title:"Arkhron [D&D5e] — Party Inspector",repository:"Arkhron-DnD5e-Party-Inspector"}),
   "arkhron-qol":Object.freeze({title:"Arkhron — QoL Essentials",repository:"Arkhron-QoL-Essentials"}),
-  "arkhron-survival":Object.freeze({title:"Arkhron [D&D5e] — Survival & Rest",repository:"Arkhron-Survival-Rest"}),
+  "arkhron-survival":Object.freeze({title:"Arkhron [D&D5e] — Survival & Rest",repository:"Arkhron-DnD5e-Survival-Rest"}),
   "arkhron-bastion-manager":Object.freeze({title:"Arkhron [D&D5e] — Bastion Manager",repository:"Arkhron-Bastion-Manager"})
 });
 export function manifestUrl(entry){
-  return "https://raw.githubusercontent.com/DMArkhron/"+entry.repository+"/main/module.json";
+  return entry.manifest??("https://raw.githubusercontent.com/DMArkhron/"+entry.repository+"/main/module.json");
 }
 export function linkedPackages(integrations,modules){
   return [...new Set(integrations.map(e=>e.id))].map(id=>{
