@@ -2,6 +2,16 @@
 // Enabling a module alone does not enroll it in the Hub.
 export const INTEGRATIONS=Object.freeze([
   Object.freeze({
+    id:"arkhron-harvest",
+    name:"arkhron-hub-harvest",
+    title:"Harvesting & Herbs",
+    icon:"fa-solid fa-drumstick-bite",
+    method:"open",
+    gmOnly:true,
+    system:"dnd5e",
+    minimumVersion:"0.8.2"
+  }),
+  Object.freeze({
     id:"arkhron-map-pins",
     name:"arkhron-hub-map-pins",
     title:"Map Pins",

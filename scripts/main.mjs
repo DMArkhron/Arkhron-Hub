@@ -89,7 +89,7 @@ async function launch(entry,chosen){
   }
 }
 
-// Native V14 Scene Controls group: no new canvas layer or data storage.
+// Native scene controls for Foundry V13 and V14.
 Hooks.on("getSceneControlButtons",controls=>{
   const orders=Object.values(controls).map(c=>Number(c.order)).filter(Number.isFinite);
   const order=Math.max(-1,...orders)+1;
@@ -98,7 +98,7 @@ Hooks.on("getSceneControlButtons",controls=>{
   if(group&&gm)group.tools["arkhron-hub-updates"]={name:"arkhron-hub-updates",title:tr("Verificar atualizações"),icon:"fa-solid fa-arrows-rotate",order:Object.keys(group.tools).length,button:true,visible:true,onChange:()=>checkUpdates({manual:true})};
   if(group){
     const menu="arkhron-hub-menu";
-    group.tools[menu]={name:menu,title:"Arkhron - Hub",icon:"fa-solid fa-dragon",order:-1,visible:true};
+    group.tools[menu]={name:menu,title:"Arkhron — Hub",icon:"fa-solid fa-dragon",order:-1,visible:true};
     group.activeTool=menu;
     for(const tool of Object.values(group.tools))tool.title=tr(tool.title);controls[ID]=group;}
 });
