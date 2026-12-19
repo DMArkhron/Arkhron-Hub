@@ -1,5 +1,7 @@
 # 🐉 Arkhron — Hub — Foundry VTT
 
+[Português (Brasil)](README.md) · [English](README-EN.md) · [Español](README-ES.md) · [Русский](README-RU.md) · [Deutsch](README-DE.md) · [Français](README-FR.md) · [Italiano](README-IT.md)
+
 Reúna os atalhos dos módulos Arkhron em um grupo de controles na barra da cena.
 
 ## ✨ Por que usar?
