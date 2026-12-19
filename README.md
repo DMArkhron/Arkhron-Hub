@@ -17,8 +17,8 @@ Encontre as ferramentas da mesa em um único lugar e acompanhe quais módulos in
 
 | Requisito | Versão |
 | --- | --- |
-| Foundry VTT | 14 |
-| Arkhron — Hub | 0.8.5 |
+| Foundry VTT | 13.341 até V14 (faixa declarada no manifesto) |
+| Arkhron — Hub | 0.8.6 |
 
 ## 📦 Instalação
 
@@ -33,7 +33,7 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.8.5](https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/dist/arkhron-hub-v0.8.5.zip).
+1. Baixe o [ZIP da versão 0.8.6](https://github.com/DMArkhron/Arkhron-Hub/releases/download/v0.8.6/arkhron-hub-v0.8.6.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-hub`.
 3. Confira se o manifesto está em `Data/modules/arkhron-hub/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
