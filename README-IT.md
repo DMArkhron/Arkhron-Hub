@@ -24,3 +24,11 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json
 - [Pacchetto ZIP](https://github.com/DMArkhron/Arkhron-Hub/releases/download/v0.8.6/arkhron-hub-v0.8.6.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-Hub/releases)
 - [Problemi e suggerimenti](https://github.com/DMArkhron/Arkhron-Hub/issues)
+
+## Licenza
+
+[Licenza Arkhron di accesso e distribuzione gratuiti v1.0](LICENSES/Arkhron.it.md)
+
+L’uso in partite a pagamento o su commissione è consentito. La vendita di copie e l’addebito per accedere al modulo o al sistema richiedono un’autorizzazione. Questi termini si applicano ai materiali originali di DM Arkhron. Restano valide le licenze di terzi e le condizioni delle versioni già distribuite.
+
+[Português (Brasil)](LICENSE.md) · [English](LICENSES/Arkhron.en.md) · [Español](LICENSES/Arkhron.es.md) · [Русский](LICENSES/Arkhron.ru.md) · [Deutsch](LICENSES/Arkhron.de.md) · [Français](LICENSES/Arkhron.fr.md) · [Italiano](LICENSES/Arkhron.it.md)
